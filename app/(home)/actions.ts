@@ -29,9 +29,8 @@ export async function getRecentMatches() {
 
 import { InhouseLeaguePlayer } from "@/types/Leaderboard"
 
-export async function getTopLeaguePlayers(limit = 15): Promise<InhouseLeaguePlayer[]> {
+export async function getTopPlayers(limit = 15): Promise<InhouseLeaguePlayer[]> {
   const client = await clientPromise
-
   const collection = client.db("match_service").collection<InhouseLeaguePlayer>("league")
 
   const top = await collection
@@ -48,10 +47,10 @@ export async function getTopLeaguePlayers(limit = 15): Promise<InhouseLeaguePlay
           gamesLost: 1,
           lastPlayedAt: 1,
           recentChampionNames: 1,
-          totalPoints: { $sum: "$pointHistory" },
+          mmr: { $sum: { $slice: ["$pointHistory", -10] } },
         },
       },
-      { $sort: { totalPoints: -1, lastPlayedAt: 1 } },
+      { $sort: { mmr: -1, lastPlayedAt: 1 } },
       { $limit: limit },
     ])
     .toArray()

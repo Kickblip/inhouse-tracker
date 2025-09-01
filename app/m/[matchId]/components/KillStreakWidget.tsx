@@ -1,4 +1,4 @@
-import { GiSkullCrack, GiDesertSkull, GiDaemonSkull, GiCrownedSkull } from "react-icons/gi"
+import MultiplierIcon from "./MultiplierIcon"
 
 export default function KillStreakWidget({
   doubles,
@@ -13,20 +13,20 @@ export default function KillStreakWidget({
 }) {
   return (
     <div className="flex flex-col items-start gap-1">
-      <div className="flex items-center gap-1 bg-slate-950 rounded px-4 py-1">
-        <GiSkullCrack /> <p className="font-semibold text-sm">{doubles}</p>
+      <div className="flex items-center gap-2 bg-slate-950 rounded px-2 py-1">
+        <MultiplierIcon value={2} color="indigo" /> <p className="font-semibold text-sm">{doubles}</p>
       </div>
 
-      <div className="flex items-center gap-1 bg-slate-950 rounded px-4 py-1">
-        <GiDesertSkull /> <p className="font-semibold text-sm">{triples}</p>
+      <div className="flex items-center gap-2 bg-slate-950 rounded px-2 py-1">
+        <MultiplierIcon value={3} color="emerald" /> <p className="font-semibold text-sm">{triples}</p>
       </div>
 
-      <div className="flex items-center gap-1 bg-slate-950 rounded px-4 py-1">
-        <GiDaemonSkull /> <p className="font-semibold text-sm">{quadras}</p>
+      <div className="flex items-center gap-2 bg-slate-950 rounded px-2 py-1">
+        <MultiplierIcon value={4} color="amber" /> <p className="font-semibold text-sm">{quadras}</p>
       </div>
 
-      <div className="flex items-center gap-1 bg-slate-950 rounded px-4 py-1">
-        <GiCrownedSkull /> <p className="font-semibold text-sm">{pentas}</p>
+      <div className="flex items-center gap-2 bg-slate-950 rounded px-2 py-1">
+        <MultiplierIcon value={5} color="rose" /> <p className="font-semibold text-sm">{pentas}</p>
       </div>
     </div>
   )

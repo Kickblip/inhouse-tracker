@@ -6,9 +6,13 @@ export interface Leaderboards {
   damage: LeaderboardEntry[]
   CS: LeaderboardEntry[]
   vision_score: LeaderboardEntry[]
-  missing_pings: LeaderboardEntry[]
+  pings: {
+    assist_pings: LeaderboardEntry[]
+    enemy_vision_pings: LeaderboardEntry[]
+    missing_pings: LeaderboardEntry[]
+  }
+  on_my_way_pings: LeaderboardEntry[]
   ability_uses: LeaderboardEntry[]
-  dancing_with_shelly: LeaderboardEntry[]
   largest_crit: LeaderboardEntry[]
   longest_time_alive: LeaderboardEntry[]
   buffs_stolen: LeaderboardEntry[]

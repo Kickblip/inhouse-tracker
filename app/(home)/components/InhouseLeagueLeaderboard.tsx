@@ -2,11 +2,11 @@ import InhouseChampion from "./InhouseChampion"
 import InhouseChallenger from "./InhouseChallenger"
 import InhouseCompetitor from "./InhouseCompetitor"
 import InhouseLeagueLeaderboardRow from "./InhouseLeagueLeaderboardRow"
-import { getTopLeaguePlayers } from "../actions"
+import { getTopPlayers } from "../actions"
 import Error from "@/app/shared/Error"
 
 export default async function InhouseLeagueLeaderboard() {
-  const players = await getTopLeaguePlayers(15)
+  const players = await getTopPlayers(15)
 
   if (!players || players.length === 0) {
     return <Error error="No players found in the leaderboard." />
