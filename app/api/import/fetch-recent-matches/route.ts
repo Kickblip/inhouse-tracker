@@ -18,7 +18,7 @@ export async function GET() {
   const clerkResponse = await client.users.getUserOauthAccessToken(userId, "custom_riot_games")
   const accessToken = clerkResponse.data[0]?.token || ""
 
-  const idsRes = await fetchWithRetry(`${RIOT_ROOT}/matches/ids?start=0&count=5`, {
+  const idsRes = await fetchWithRetry(`${RIOT_ROOT}/matches/ids?start=0&count=20`, {
     headers: { Authorization: `Bearer ${accessToken}` },
   })
   if (!idsRes.ok) {
