@@ -12,17 +12,22 @@ export default function RecentGameList() {
   const [matches, setMatches] = useState<null | MatchMetadata[]>(null)
   const [error, setError] = useState<null | string>(null)
   const [loading, setLoading] = useState(true)
+  const [loadingMore, setLoadingMore] = useState(false)
   const [selectedMatchId, setSelectedMatchId] = useState<null | string>(null)
+  const [hasMore, setHasMore] = useState(true)
 
   const router = useRouter()
 
   useEffect(() => {
     async function loadGames() {
       try {
-        const res = await fetch("/api/import/fetch-recent-matches")
+        const res = await fetch("/api/import/fetch-recent-matches?start=0&count=5")
         if (!res.ok) throw new Error(`Request failed: ${res.status}`)
         const data = await res.json()
         setMatches(data.matches)
+        if (data.matches.length < 5) {
+          setHasMore(false)
+        }
       } catch (err: unknown) {
         if (err instanceof Error) {
           setError(err.message)
@@ -35,6 +40,33 @@ export default function RecentGameList() {
     }
     loadGames()
   }, [])
+
+  async function loadMoreMatches() {
+    if (!matches || loadingMore) return
+    
+    setLoadingMore(true)
+    try {
+      const res = await fetch(`/api/import/fetch-recent-matches?start=${matches.length}&count=5`)
+      if (!res.ok) throw new Error(`Request failed: ${res.status}`)
+      const data = await res.json()
+      
+      if (data.matches.length < 5) {
+        setHasMore(false)
+      }
+      
+      if (data.matches.length > 0) {
+        setMatches([...matches, ...data.matches])
+      }
+    } catch (err: unknown) {
+      if (err instanceof Error) {
+        setError(err.message)
+      } else {
+        setError(String(err))
+      }
+    } finally {
+      setLoadingMore(false)
+    }
+  }
 
   if (loading) return <Loading />
   if (error) return <ErrorComp error={error} />
@@ -80,6 +112,18 @@ export default function RecentGameList() {
           </li>
         ))}
       </ul>
+
+      {hasMore && (
+        <div className="mt-6 flex justify-center">
+          <button
+            onClick={loadMoreMatches}
+            disabled={loadingMore}
+            className="px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold rounded-lg hover:from-blue-600 hover:to-purple-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {loadingMore ? "Loading..." : "Load 5 More Matches"}
+          </button>
+        </div>
+      )}
 
       {selectedMatchId && <ImportMatchButton matchId={selectedMatchId} onImport={(id) => handleImport(id)} />}
     </div>
